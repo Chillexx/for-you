@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AUTUMN</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="world-canvas" aria-hidden="true"></canvas>
+    <canvas id="snow-canvas"></canvas>
+    <canvas id="scratch-canvas"></canvas>
+    <canvas id="entity-canvas"></canvas>
+    <canvas id="fx-canvas"></canvas>
+    <canvas id="runner-canvas"></canvas>
+
+    <!-- PHASE 01: Falling Ice Button -->
+    <div id="phase-1" class="phase active">
+      <div id="ice-wrapper">
+        <button id="ice-btn" type="button" aria-label="touch me">
+          <svg class="ice-svg" viewBox="0 0 180 76" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+            <path class="ice-body" d="M12 12H28V6H54V10H91V6H132V2H151V8H163V16H172V28H177V48H170V59H158V68H130V73H92V69H53V72H20V64H10V54H4V28H8V18H12Z" />
+            <path fill="#f3fbff" d="M12 20H28V10H54V14H78V20H62V26H42V31H16V36H8V27H12Z" />
+            <path fill="#81acc9" d="M104 12H132V6H150V12H162V19H168V28H151V32H130V26H116V20H104Z" />
+            <path fill="#557f9e" d="M8 46H16V54H31V59H56V64H93V65H131V62H153V55H166V43H173V49H166V59H155V66H130V70H92V66H53V69H21V61H12V53H8Z" />
+            <path fill="#cde6f4" d="M23 35H38V32H47V35H39V39H23ZM124 39H141V35H154V38H145V43H124Z" />
+            <g id="ice-cracks"></g>
+          </svg>
+          <span class="ice-label">TOUCH ME</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PHASE 02: Snowfall Question -->
+    <div id="phase-2" class="phase">
+      <h1 id="p2-question" class="pixel-heading">are you autumn?</h1>
+      <div id="p2-choices">
+        <button id="btn-yes" class="ice-crystal-btn" type="button" disabled>YES</button>
+        <button id="btn-no" class="ice-crystal-btn" type="button" disabled>NO</button>
+      </div>
+    </div>
+
+    <!-- PHASE 03: The 10 Questions -->
+    <div id="phase-3" class="phase">
+      <div id="q-container">
+        <p id="q-text" class="pixel-heading"></p>
+        <div id="q-options"></div>
+      </div>
+    </div>
+
+    <!-- PHASE 05: Minimal Subtle Progress & Hint -->
+    <div id="phase-5" class="phase">
+      <div id="subtle-progress"><div id="subtle-progress-fill"></div></div>
+      <div id="runner-hint">TAP / SPACE TO JUMP</div>
+    </div>
+
+    <!-- RETRY OVERLAY -->
+    <div id="retry-screen">
+      <h2 id="retry-title">OOH SHITTING</h2>
+      <p id="retry-sub">TRY AGAIN?</p>
+      <button id="retry-btn" class="ice-crystal-btn retry-crystal" type="button">RETRY</button>
+    </div>
+
+    <div id="game-ui" aria-live="polite">
+      <div id="game-top">
+        <div id="game-section"></div>
+        <div id="game-status"><span id="game-health" aria-label="Health">♥ ♥ ♥</span><span id="game-boost" aria-label="Boost"><i id="game-boost-fill"></i></span></div>
+        <div id="game-progress"><div id="game-progress-fill"></div></div>
+      </div>
+      <div id="game-cue"></div>
+      <button id="game-skip" type="button">SKIP REVEAL ›</button>
+      <div id="game-ready">
+        <div class="game-card">
+          <h2 id="game-ready-title">THE PATH AHEAD</h2>
+          <p>Space / tap to jump · Hold S / ↓ or SLIDE to slide · Hold Shift / BOOST to sprint · A / D to adjust pace</p>
+          <button id="game-start" type="button">RUN</button>
+        </div>
+      </div>
+      <div id="game-controls">
+        <button id="game-slide" type="button">SLIDE</button>
+        <button id="game-dash" type="button">BOOST</button>
+      </div>
+    </div>
+
+    <!-- PHASE 06: Final Message -->
+    <div id="phase-6" class="phase">
+      <article class="final-page">
+        <div class="page-ornament" aria-hidden="true">✦ ▪ ✦</div>
+        <h1 id="final-title" aria-label="DAYUM. YOU DID IT, AUTUMN."></h1>
+        <div id="whisper-layer"></div>
+        <div class="page-ornament" aria-hidden="true">▪ ✦ ▪</div>
+      </article>
+    </div>
+
+    <div id="veil"></div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
