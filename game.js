@@ -1,4 +1,4 @@
-/* The Frostwood Chase. All art and simulation are generated locally. */
+/* 2'1 Run. All art and simulation are generated locally. */
 (() => {
   "use strict";
   const DURATION=window.FrostSurvival.duration, STEP=1/120, G=410, MAX_HP=6;
@@ -388,7 +388,7 @@
   function revealDone() {
     if(mode!=="reveal") return;
     mode="ready"; clock=0; last=0; showUI("ready");
-    title.textContent="THE FROSTWOOD CHASE";
+    title.textContent="2'1 Run";
     if(callback) { const fn=callback; callback=null; fn(); }
   }
   function start(canvas,onWin) {
