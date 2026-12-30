@@ -1,0 +1,149 @@
+/* Frostwood interface */
+:root {
+  --ink:#172337; --panel:#203247; --edge:#668692; --ice:#c6d9d5;
+  --frost:#eff3de; --muted:#a7bfbe; --red:#ef7772; --warm:#ffd08b;
+}
+html,body,#app { background:var(--ink); color:var(--frost); }
+#world-canvas { background:var(--ink); }
+#snow-canvas,#scratch-canvas { filter:none; }
+#ice-btn .ice-body { fill:#a4cbc9; stroke:#426878; }
+#ice-btn .ice-svg { filter:drop-shadow(3px 4px 0 #263c51); }
+.ice-label { color:#23374b; text-shadow:1px 1px #eff3de; }
+.pixel-heading { color:var(--frost); text-shadow:2px 2px #203247; }
+.ice-crystal-btn,.q-opt,#game-ui button,#sound-panel summary {
+  background:#23374b; color:var(--frost); border:2px solid #83a6a7;
+  box-shadow:inset 0 2px #486776,inset 0 -2px #18283b,3px 3px #172337;
+}
+.ice-crystal-btn:hover,.q-opt:hover,#game-ui button:hover,#sound-panel summary:hover {
+  background:#314d5c; border-color:var(--warm); color:var(--warm);
+}
+button:focus-visible,summary:focus-visible { outline:2px solid var(--warm); outline-offset:3px; }
+#ice-counter {
+  position:fixed; z-index:11; bottom:max(22px,env(safe-area-inset-bottom));
+  left:50%; transform:translateX(-50%); border:2px solid var(--edge);
+  background:#203247; padding:7px 10px; font-size:11px; color:var(--ice); pointer-events:none;
+}
+#ice-counter span { color:var(--warm); margin-left:8px; }
+#ice-counter[hidden] { display:none; }
+#q-container {
+  background:#203247ef; border:2px solid var(--edge); padding:clamp(16px,4vw,30px);
+  box-shadow:inset 0 3px #486776,4px 4px #172337;
+}
+#retry-screen { background:#172337; }
+#retry-title { color:var(--red); text-shadow:2px 2px #583749; }
+#retry-sub { color:var(--ice); }
+#subtle-progress,#game-progress { background:#19283a; border:1px solid var(--edge); }
+#subtle-progress-fill,#game-progress-fill { background:var(--warm); }
+#game-top {
+  top:max(10px,env(safe-area-inset-top)); width:min(350px,72vw);
+  background:#1b2b3de8; border:1px solid var(--edge); padding:7px 10px;
+  box-shadow:inset 0 2px #486776;
+}
+#game-section { color:var(--frost); font-size:clamp(9px,2vw,13px); text-shadow:none; }
+#enemy-name { color:var(--red); font-size:10px; margin-top:3px; min-height:11px; }
+#game-status {
+  position:fixed; left:max(12px,env(safe-area-inset-left)); bottom:max(16px,env(safe-area-inset-bottom));
+  display:flex; align-items:center; gap:6px; background:#1b2b3d;
+  border:1px solid var(--edge); padding:7px 9px; box-shadow:2px 2px #172337;
+}
+.soul-icon { color:var(--red); font:18px/1 monospace; }
+.hp-label { font-size:10px; color:var(--warm); }
+#game-health { color:var(--frost); font-size:12px; }
+#game-cue {
+  color:var(--warm); background:#263344; border:1px solid var(--red);
+  padding:5px 9px; text-shadow:none; top:19%;
+}
+#game-cue[hidden] { display:none; }
+#game-ready { background:#172337a8; }
+.game-card,#phase-6 .final-page {
+  background:#203247; border:2px solid var(--edge); box-shadow:inset 0 3px #486776,5px 5px #172337;
+}
+.game-card h2,#final-title { color:var(--frost); }
+.game-card p,.whisper { color:var(--ice); }
+#game-controls { left:auto; gap:8px; }
+#game-controls button { min-height:38px; }
+#phase-6 .final-page { color:var(--frost); text-align:left; }
+#final-title { text-shadow:2px 2px #486776; text-align:center; }
+.page-ornament { color:var(--warm); text-align:center; }
+@media(max-width:720px) {
+  #game-status { bottom:calc(max(10px,env(safe-area-inset-bottom)) + 83px); left:10px; padding:4px 7px; }
+  #game-controls { bottom:max(10px,env(safe-area-inset-bottom)); right:10px; }
+  #game-controls button { min-height:34px; padding:5px 8px; }
+}
+@media(max-height:450px) and (min-width:721px) {
+  #game-top { padding:4px 8px; top:4px; }
+}
+
+/* Keep question text readable throughout transitions. */
+#p2-question,.ice-crystal-btn,#q-container {
+  transition:opacity .26s ease, transform .26s ease;
+}
+#p2-question.fade-away,.ice-crystal-btn.fade-away { opacity:0; pointer-events:none; }
+#q-container { transition:opacity .26s ease; }
+@media (prefers-reduced-motion:reduce) {
+  #p2-question,.ice-crystal-btn,#q-container { transition:none; }
+}
+/* Readable interface at desktop and touch sizes */
+:root { --ui-text:ui-monospace,Consolas,monospace; }
+#ice-counter {
+  min-width:clamp(200px,22vw,280px); padding:12px 16px 17px;
+  bottom:max(20px,env(safe-area-inset-bottom)); border:2px solid #77999e;
+  background:#203247; box-shadow:inset 0 2px #486776,3px 3px #172337;
+  display:flex; justify-content:space-between; align-items:center;
+  font:700 15px/1.3 var(--ui-text); letter-spacing:.08em;
+}
+#ice-counter[hidden] { display:none; }
+#ice-counter span { font-size:17px; }
+#ice-counter::after {
+  content:""; position:absolute; left:16px; right:16px; bottom:6px; height:3px;
+  background:linear-gradient(to right,#ffd08b var(--frost-progress,0%),#40596a var(--frost-progress,0%));
+}
+.pixel-heading { font-size:clamp(22px,3.2vw,40px); line-height:1.4; }
+#p2-choices,#q-options { gap:clamp(10px,1.7vw,22px); }
+.ice-crystal-btn,.q-opt,#game-ui button,#sound-panel summary {
+  font:700 clamp(14px,1.35vw,19px)/1.35 var(--ui-text);
+  letter-spacing:.035em; min-height:46px; padding:12px 19px;
+}
+#q-container {
+  width:min(760px,92vw); padding:clamp(20px,3vw,40px);
+  border:2px solid #77999e; border-radius:3px;
+}
+#q-container::before {
+  content:attr(data-step); display:block; text-align:center; margin-bottom:12px;
+  color:#a7bfbe; font:700 12px/1.4 var(--ui-text); letter-spacing:.16em;
+}
+#q-text { margin:0 0 22px; }
+#game-top { width:min(420px,68vw); padding:10px 14px; }
+#game-section { font:700 clamp(13px,1.5vw,18px)/1.3 var(--ui-text); letter-spacing:.06em; }
+#enemy-name { font:700 12px/1.3 var(--ui-text); }
+#game-progress { height:8px; margin-top:7px; }
+#game-status { padding:10px 12px; gap:8px; }
+#game-health { font-size:17px; }
+#game-cue { font:700 clamp(14px,2vw,19px)/1.3 var(--ui-text); padding:8px 12px; }
+#game-controls button { min-height:46px; }
+.game-card { padding:clamp(20px,4vw,36px); width:min(500px,90vw); }
+.game-card p { font:16px/1.6 var(--ui-text); }
+.whisper { font:16px/1.65 var(--ui-text); }
+@media(max-width:720px) {
+  .pixel-heading { font-size:clamp(20px,5.5vw,30px); }
+  .ice-crystal-btn,.q-opt,#game-ui button { font-size:15px; padding:10px 14px; }
+  #q-options .q-opt { flex:1 1 110px; }
+  #game-status { bottom:calc(max(10px,env(safe-area-inset-bottom)) + 116px); }
+  #game-controls button { min-height:44px; }
+  #game-top { width:68vw; padding:6px 8px; }
+  #game-section { font-size:12px; }
+}
+
+/* Dash cooldown is the only combat ability indicator. */
+#game-ui #game-dash {
+  min-width:112px; border-color:#8bcac4; color:#e9fff5;
+  background:linear-gradient(to top,#35626a var(--charge,100%),#203247 var(--charge,100%));
+  font:700 15px/1.3 var(--ui-text);
+}
+#game-ui #game-dash[aria-disabled="true"] { color:#a7bfbe; }
+#game-ui #game-dash[aria-disabled="false"] { box-shadow:inset 0 2px #82c2b7,3px 3px #172337; }
+#game-ui #game-controls { pointer-events:none; }
+#game-ui #game-controls button { pointer-events:auto; touch-action:none; }
+@media(max-width:720px) {
+  #game-ui #game-dash { min-width:100px; }
+}

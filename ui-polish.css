@@ -1,0 +1,159 @@
+/* Frostwood interface details */
+:root {
+  --panel-ink:#172536;
+  --panel-face:#203247;
+  --panel-rim:#78989d;
+  --panel-light:#b7d8d0;
+  --panel-gold:#ffd08b;
+}
+#game-top, #game-status, .game-card, #q-container, .final-page {
+  box-sizing:border-box;
+  border:2px solid var(--panel-rim);
+  border-radius:0;
+  background-color:var(--panel-face);
+  box-shadow:inset 0 2px #466575, 3px 3px var(--panel-ink);
+}
+#game-top {
+  padding:9px 14px 10px;
+  width:min(390px,70vw);
+  text-align:left;
+}
+#game-section {
+  color:#e8f3e8;
+  font:700 clamp(12px,1.45vw,18px)/1.35 var(--ui-text);
+  letter-spacing:.07em;
+  text-shadow:1px 2px var(--panel-ink);
+}
+#enemy-name:empty { display:none; }
+#enemy-name:not(:empty) {
+  color:var(--panel-gold);
+  margin:3px 0 0;
+  font:700 11px/1.4 var(--ui-text);
+  letter-spacing:.13em;
+}
+#game-progress {
+  position:relative;
+  height:7px;
+  margin-top:8px;
+  border:1px solid #59747d;
+  background:#142334;
+}
+#game-progress-fill {
+  background:#9bcfc5;
+  box-shadow:inset 0 2px #d2ede1;
+  transition:width .12s linear;
+}
+#game-status {
+  position:absolute;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 11px 11px;
+}
+#game-status::after {
+  content:"";
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:4px;
+  height:2px;
+  background:linear-gradient(to right,#e88482 var(--hp,100%),#425a68 var(--hp,100%));
+}
+#game-health {
+  font:700 17px/1.2 var(--ui-text);
+  font-variant-numeric:tabular-nums;
+  color:#edf5e8;
+}
+.hp-label {
+  font:700 10px/1 var(--ui-text);
+  letter-spacing:.1em;
+  color:var(--panel-gold);
+}
+.soul-icon { color:#ef8885; }
+.game-card, #q-container, .final-page {
+  color:#e8f3e8;
+  padding:clamp(20px,3.4vw,38px);
+}
+.game-card h2, #q-text, #final-title {
+  color:#edf5e8;
+  line-height:1.4;
+  letter-spacing:.025em;
+  text-shadow:2px 2px var(--panel-ink);
+}
+#q-container::before {
+  color:var(--panel-gold);
+  padding-bottom:10px;
+  border-bottom:1px solid #4d6872;
+}
+.game-card p, .final-page .whisper {
+  color:#b9d3cf;
+  line-height:1.6;
+}
+.ice-crystal-btn, .q-opt, #game-ui button, #sound-panel summary {
+  border:2px solid #739398;
+  border-radius:0;
+  background-color:#253a4d;
+  color:#e7f2e8;
+  box-shadow:inset 0 2px #486574,3px 3px var(--panel-ink);
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.ice-crystal-btn:hover, .q-opt:hover, #game-ui button:hover, #sound-panel summary:hover {
+  border-color:#b8d9ce;
+  background-color:#30495a;
+}
+.ice-crystal-btn:active, .q-opt:active, #game-ui button:active {
+  box-shadow:inset 0 2px #172536,1px 1px var(--panel-ink);
+}
+#game-ui #game-dash {
+  border-color:#8bcac4;
+}
+#game-ui #game-controls button {
+  min-height:46px;
+  letter-spacing:.06em;
+}
+#game-ui #game-slide {
+  min-width:90px;
+}
+@media (max-width:720px) {
+  #game-top { width:min(340px,76vw); padding:6px 9px 8px; }
+  #game-status { padding:5px 8px 9px; gap:6px; }
+  #game-status::after { left:8px; right:8px; bottom:3px; }
+  #game-health { font-size:15px; }
+  #game-ui #game-controls button { min-height:48px; }
+  .game-card, #q-container, .final-page { padding:18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #game-progress-fill, .ice-crystal-btn, .q-opt, #game-ui button, #sound-panel summary {
+    transition:none;
+  }
+}
+
+#pause-screen {
+  position:fixed; inset:0; z-index:45; display:grid; place-items:center;
+  background:rgba(12,22,36,.78); padding:16px;
+}
+#pause-screen[hidden] { display:none; }
+.pause-card {
+  width:min(380px,90vw); padding:24px; text-align:center;
+  background:#203247; color:#e7f2e8; border:2px solid #83a6a7;
+  box-shadow:inset 0 2px #486574,4px 4px #172337;
+}
+.pause-card h2 { font-size:20px; margin:0 0 12px; }
+.pause-card p { line-height:1.5; margin:0 0 16px; }
+#resume-btn {
+  min-height:46px; padding:10px 22px; color:#e7f2e8; background:#253a4d;
+  border:2px solid #8bcac4; cursor:pointer; font:inherit;
+}
+
+/* Keep the question number hidden and give HP more room. */
+#q-container::before { content:none; display:none; }
+#game-status { padding:12px 17px 16px; gap:10px; min-width:190px; }
+#game-health { font-size:22px; }
+#game-status .hp-label { font-size:12px; }
+#game-status .soul-icon { font-size:24px; }
+#game-status::after { height:3px; bottom:5px; }
+@media (max-width:720px) {
+  #game-status { padding:9px 12px 13px; gap:8px; min-width:160px; }
+  #game-health { font-size:19px; }
+  #game-status .soul-icon { font-size:21px; }
+}
