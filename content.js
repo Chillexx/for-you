@@ -62,7 +62,7 @@ ANYWAYS ENOUGH ABOUT ME i genuinely hope 2027 becomes the best year of your life
 
 also baby dont ever feel like you cant tell me smthn just because you think my life is already hectic or that i have enough on my plate if something happens whether it's good, bad or something thats been bothering you for days JST TELL ME i wanna hear all of it dont ever think your problems are too small or that youre bothering me by sharing them i want to be there for your happy moments just as much as your difficult ones and take care of yourself too. dont neglect your health get enough rest and be a lil kinder to yourself
 
-thank you for being a part of my 2026 and making it so much more memorable than i ever expected i genuinely dont know what the future holds for us but i do know that im grateful for what we have right now and i wanna keep making more memories with you HAPPY NEW YEAR AGAIN MI AMOR  I LOVE YOU SO MUCH SHAIVI. MUWAH MUWAH `,
+thank you for being a part of my 2026 and making it so much more memorable than i ever expected i genuinely dont know what the future holds for us but i do know that im grateful for what we have right now and i wanna keep making more memories with you HAPPY NEW YEAR AGAIN MI AMOR I LOVE YOU SO MUCH SHAIVI MUWAH MUWAH `,
         d: 2900
       }
     ]
