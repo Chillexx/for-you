@@ -4,45 +4,45 @@
 window.EXPERIENCE_CONTENT = {
   questions: [
     {
-      q: "am i lowkey annoying?",
-      opts: ["HELL YEAH", "nah ur fine", "sometimes"]
-    },
-    {
-      q: "do u fw me?",
-      opts: ["HELL YEAH", "obv", "idk"]
-    },
-    {
-      q: "am i a walking red flag?",
-      opts: ["BIGGEST ONE", "nah", "a lil bit"]
-    },
-    {
-      q: "what would u do if i disappeared?",
-      opts: ["cry", "find u", "finally peace"]
-    },
-    {
-      q: "do u think we met by coincidence?",
-      opts: ["nah destiny", "maybe", "idk BUT WE DID"]
-    },
-    {
-      q: "who's more retarded between us?",
-      opts: ["YOU", "ME", "BOTH OF US"]
-    },
-    {
-      q: "would u survive a day with me irl?",
-      opts: ["HELL YEAH", "absolutely not", "depends on the day"]
-    },
-    {
-      q: "do u ever get tired of my yap sessions?",
-      opts: ["NEVER", "sometimes", "PLEASE SHUT UP"]
-    },
-    {
-      q: "if we met in another universe would u still find me?",
-      opts: ["FS FS", "maybe", "i'd be looking"]
-    },
-    {
-      q: "last question. do u love me?",
-      opts: ["SOO MUCH", "obviously dumbass", "nah i hate u"]
-    }
+  q: "if we got lost together wha's the first thing u'd do?",
+  opts: ["BLAME YOU", "figure it out", "starts makin out"]
+},
+{
+  q: "what's one thing u wanna do with me irl?",
+  opts: ["Beat Kids", "Crack", "Ragebait"]
+},
+{
+  q: "if we had a whole day together wha we doin?",
+  opts: ["go somewhere", "stay in nd yap", "secret"]
+},
+{
+  q: "who's gonna be more awkward when we meet irl?",
+  opts: ["YOU FS", "ME OBVIOUSLY", "BOTH OF US"]
+},
+{
+  q: "if i was a cat would u still fw me?",
+  opts: ["HELL YEAH", "depends on the cat", "im getting a dog"]
+},
+{
+  q: "what's one thing u wanna know abt me?",
+  opts: ["my childhood", "my secrets", "EVERYTHING"]
+},
+{
+  q: "if we could teleport anywhere rn where we goin?",
+  opts: ["somewhere peaceful", "somewhere fun", "STRAIGHT TO EACH OTHER"]
+},
+{
+  q: "who do u think is gonna be more clingy irl?",
+  opts: ["YOU FS", "ME OBVIOUSLY", "we're both cooked"]
+},
+{
+  q: "what would u do if i messed up yo hair?",
+  opts: ["CRASH OUT", "do it back", "you better run"]
+},
+{
+  q: "last question can i crack?",
+  opts: ["HELL YEAH", "HELL YEAH", "HELL YEAH"]
+}
   ],
 
   finalNote: {
