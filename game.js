@@ -1,7 +1,7 @@
 /* The Frostwood Chase. All art and simulation are generated locally. */
 (() => {
   "use strict";
-  const DURATION=window.FrostSurvival.duration, STEP=1/120, G=410, MAX_HP=200;
+  const DURATION=window.FrostSurvival.duration, STEP=1/120, G=410, MAX_HP=6;
   // A fresh route on reload, with identical encounters on each retry.
   const sessionSeed=Math.floor(Math.random()*4294967296);
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -12,7 +12,7 @@
     [56,"03 / BLACK ASS","SHIFT / E · DASH"],
     [95,"04 / HOLLOW BRAIN","WATCH THE FLYING SPECTER"],
     [137,"05 / WEAR YO BRA SIS","DASH TO EVADE"],
-    [175,"06 / TORTURE","WATCH THE WARNINGS"]
+    [175,"06 / TORTURE","WATCH THE SIGNS"]
   ];
   function makeLevel(seed=419) { return window.FrostSurvival.level(seed); }
   const hazardBox=window.FrostSurvival.hazardBox;
