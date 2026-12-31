@@ -1,7 +1,7 @@
 /* 2'1 Run. All art and simulation are generated locally. */
 (() => {
   "use strict";
-  const DURATION=window.FrostSurvival.duration, STEP=1/120, G=410, MAX_HP=6;
+  const DURATION=window.FrostSurvival.duration, STEP=1/120, G=410, MAX_HP=20;
   // A fresh route on reload, with identical encounters on each retry.
   const sessionSeed=Math.floor(Math.random()*4294967296);
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
